@@ -4,7 +4,6 @@ import com.erichiroshi.speechaihexagonal.notification.application.port.out.Notif
 import com.erichiroshi.speechaihexagonal.notification.domain.exception.NotificationException;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.Notification;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.NotificationChannel;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.mail.SimpleMailMessage;
@@ -35,12 +34,16 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @EnableConfigurationProperties(EmailProperties.class)
 public class EmailNotificationAdapter implements NotificationPort {
 
-    private final JavaMailSender    mailSender;
-    private final EmailProperties   emailProperties;
+    private final JavaMailSender mailSender;
+    private final EmailProperties emailProperties;
+
+    public EmailNotificationAdapter(JavaMailSender mailSender, EmailProperties emailProperties) {
+        this.mailSender = mailSender;
+        this.emailProperties = emailProperties;
+    }
 
     @Override
     public NotificationChannel channel() {

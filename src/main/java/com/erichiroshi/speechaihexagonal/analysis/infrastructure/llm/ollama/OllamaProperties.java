@@ -23,7 +23,7 @@ public record OllamaProperties(
         String baseUrl
 ) {
     public OllamaProperties {
-        if (model == null || model.isBlank())     model   = "llama3.2:1b";
+        if (model == null || model.isBlank()) model = "llama3.2:1b";
         if (baseUrl == null || baseUrl.isBlank()) baseUrl = "http://ollama:11434";
     }
 }

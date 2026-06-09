@@ -2,7 +2,6 @@ package com.erichiroshi.speechaihexagonal.transcription.infrastructure.messaging
 
 import com.erichiroshi.speechaihexagonal.transcription.application.port.out.TranscriptionEventPublisherPort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.event.TranscriptionCompletedEvent;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
@@ -12,10 +11,13 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class RabbitMqTranscriptionEventPublisher implements TranscriptionEventPublisherPort {
 
     private final RabbitTemplate rabbitTemplate;
+
+    public RabbitMqTranscriptionEventPublisher(RabbitTemplate rabbitTemplate) {
+        this.rabbitTemplate = rabbitTemplate;
+    }
 
     @Override
     public void publish(TranscriptionCompletedEvent event) {

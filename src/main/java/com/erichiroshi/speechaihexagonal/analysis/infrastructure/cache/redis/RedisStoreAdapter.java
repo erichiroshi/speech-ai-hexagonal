@@ -2,7 +2,6 @@ package com.erichiroshi.speechaihexagonal.analysis.infrastructure.cache.redis;
 
 import com.erichiroshi.speechaihexagonal.analysis.application.port.out.SummaryStorePort;
 import com.erichiroshi.speechaihexagonal.analysis.domain.model.Summary;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -17,7 +16,6 @@ import java.util.Optional;
  * <p>TTL: configurável via {@code app.analysis.summary-ttl} (padrão 72h)
  */
 @Slf4j
-@RequiredArgsConstructor
 @EnableConfigurationProperties(RedisAnalysisProperties.class)
 @Component
 public class RedisStoreAdapter implements SummaryStorePort {
@@ -26,6 +24,11 @@ public class RedisStoreAdapter implements SummaryStorePort {
 
     private final RedisAnalysisProperties properties;
     private final RedisTemplate<String, Summary> redisTemplate;
+
+    public RedisStoreAdapter(RedisAnalysisProperties properties, RedisTemplate<String, Summary> redisTemplate) {
+        this.properties = properties;
+        this.redisTemplate = redisTemplate;
+    }
 
     @Override
     public Optional<Summary> findByAudioHash(String audioHash) {

@@ -2,8 +2,8 @@ package com.erichiroshi.speechaihexagonal.analysis.infrastructure.http;
 
 import com.erichiroshi.speechaihexagonal.analysis.application.output.SummaryOutput;
 import com.erichiroshi.speechaihexagonal.analysis.application.port.in.SummarizeTranscriptionPort;
+import com.erichiroshi.speechaihexagonal.analysis.infrastructure.http.documentation.AnalysisControllerDocumentation;
 import com.erichiroshi.speechaihexagonal.analysis.infrastructure.http.response.AnalysisResponse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,12 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>Delega para {@link SummarizeTranscriptionPort} e retorna a resposta HTTP.
  * Sem lógica de negócio — comportamento idêntico ao TranscriptionController.
  */
-@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/transcriptions")
-public class AnalysisController {
+public class AnalysisController implements AnalysisControllerDocumentation {
 
     private final SummarizeTranscriptionPort summarizeTranscriptionPort;
+
+    public AnalysisController(SummarizeTranscriptionPort summarizeTranscriptionPort) {
+        this.summarizeTranscriptionPort = summarizeTranscriptionPort;
+    }
 
     /**
      * Gera ou recupera o resumo de uma transcrição existente.

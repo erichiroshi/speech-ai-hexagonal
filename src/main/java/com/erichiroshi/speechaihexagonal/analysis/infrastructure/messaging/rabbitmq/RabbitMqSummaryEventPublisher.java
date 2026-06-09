@@ -2,7 +2,6 @@ package com.erichiroshi.speechaihexagonal.analysis.infrastructure.messaging.rabb
 
 import com.erichiroshi.speechaihexagonal.analysis.application.port.out.SummaryEventPublisherPort;
 import com.erichiroshi.speechaihexagonal.analysis.domain.event.SummaryCompletedEvent;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
@@ -12,10 +11,13 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class RabbitMqSummaryEventPublisher implements SummaryEventPublisherPort {
 
     private final RabbitTemplate rabbitTemplate;
+
+    public RabbitMqSummaryEventPublisher(RabbitTemplate rabbitTemplate) {
+        this.rabbitTemplate = rabbitTemplate;
+    }
 
     @Override
     public void publish(SummaryCompletedEvent event) {

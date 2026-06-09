@@ -9,10 +9,10 @@ import java.util.UUID;
  * Response HTTP do endpoint de análise.
  */
 public record AnalysisResponse(
-        UUID    id,
-        String  audioHash,
-        String  summary,
-        String  model,
+        UUID id,
+        String audioHash,
+        String summary,
+        String model,
         boolean cached,
         Instant createdAt
 ) {

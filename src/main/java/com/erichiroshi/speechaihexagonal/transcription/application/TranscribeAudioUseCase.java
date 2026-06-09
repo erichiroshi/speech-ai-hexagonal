@@ -8,7 +8,6 @@ import com.erichiroshi.speechaihexagonal.transcription.domain.event.Transcriptio
 import com.erichiroshi.speechaihexagonal.transcription.domain.exception.AudioValidationException;
 import com.erichiroshi.speechaihexagonal.transcription.domain.model.Transcription;
 import com.erichiroshi.speechaihexagonal.transcription.domain.service.AudioHashService;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 
 @Slf4j
-@RequiredArgsConstructor
 @Service
 public class TranscribeAudioUseCase implements TranscribeAudioPort {
 
@@ -29,6 +27,14 @@ public class TranscribeAudioUseCase implements TranscribeAudioPort {
     private final TranscriptionCachePort transcriptionCachePort;
     private final TranscriptionEventPublisherPort eventPublisherPort;
     private final TranscriptionMetricsPort metrics;
+
+    public TranscribeAudioUseCase(SpeechToTextPort speechToTextPort, TranscriptionRepositoryPort transcriptionRepositoryPort, TranscriptionCachePort transcriptionCachePort, TranscriptionEventPublisherPort eventPublisherPort, TranscriptionMetricsPort metrics) {
+        this.speechToTextPort = speechToTextPort;
+        this.transcriptionRepositoryPort = transcriptionRepositoryPort;
+        this.transcriptionCachePort = transcriptionCachePort;
+        this.eventPublisherPort = eventPublisherPort;
+        this.metrics = metrics;
+    }
 
     @Transactional
     @Override

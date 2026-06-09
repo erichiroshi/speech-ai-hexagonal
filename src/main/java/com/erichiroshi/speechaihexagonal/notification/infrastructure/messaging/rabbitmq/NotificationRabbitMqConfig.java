@@ -18,10 +18,10 @@ public class NotificationRabbitMqConfig {
 
     // Filas de consumo do bounded context notification/
     public static final String NOTIFICATION_TRANSCRIPTION_QUEUE = "notification.transcription.queue";
-    public static final String NOTIFICATION_SUMMARY_QUEUE       = "notification.summary.queue";
-    public static final String NOTIFICATION_TRANSCRIPTION_DLQ   = "notification.transcription.dlq";
-    public static final String NOTIFICATION_SUMMARY_DLQ         = "notification.summary.dlq";
-    public static final String NOTIFICATION_DLX                 = "notification.events.dlx";
+    public static final String NOTIFICATION_SUMMARY_QUEUE = "notification.summary.queue";
+    public static final String NOTIFICATION_TRANSCRIPTION_DLQ = "notification.transcription.dlq";
+    public static final String NOTIFICATION_SUMMARY_DLQ = "notification.summary.dlq";
+    public static final String NOTIFICATION_DLX = "notification.events.dlx";
 
     @Bean
     public DirectExchange notificationDeadLetterExchange() {

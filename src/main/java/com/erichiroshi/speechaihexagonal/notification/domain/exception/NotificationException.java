@@ -10,10 +10,15 @@ public class NotificationException extends RuntimeException {
 
     public NotificationException(String channel, String recipient, Throwable cause) {
         super("Falha ao enviar notificação via %s para %s".formatted(channel, recipient), cause);
-        this.channel   = channel;
+        this.channel = channel;
         this.recipient = recipient;
     }
 
-    public String getChannel()   { return channel; }
-    public String getRecipient() { return recipient; }
+    public String getChannel() {
+        return channel;
+    }
+
+    public String getRecipient() {
+        return recipient;
+    }
 }

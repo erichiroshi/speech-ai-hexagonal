@@ -79,7 +79,9 @@ class TranscriptionMetricsAdapterTest {
     @Test
     @DisplayName("deve repassar a exceção original e registrar no timer caso a lambda falhe")
     void deveRepassarExcecaoSeFalhar() {
-        Supplier<String> falha = () -> { throw new IllegalArgumentException("Erro da IA"); };
+        Supplier<String> falha = () -> {
+            throw new IllegalArgumentException("Erro da IA");
+        };
 
         assertThatThrownBy(() -> metrics.timeSpeaches(falha))
                 .isInstanceOf(IllegalArgumentException.class)

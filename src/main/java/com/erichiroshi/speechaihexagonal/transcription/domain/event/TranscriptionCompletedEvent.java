@@ -9,10 +9,10 @@ import java.time.Instant;
  * e para auditoria de eventos.
  */
 public record TranscriptionCompletedEvent(
-        String  audioHash,
-        String  text,
-        String  fileName,
-        long    fileSizeBytes,
+        String audioHash,
+        String text,
+        String fileName,
+        long fileSizeBytes,
         boolean fromCache,
         Instant occurredAt
 ) {

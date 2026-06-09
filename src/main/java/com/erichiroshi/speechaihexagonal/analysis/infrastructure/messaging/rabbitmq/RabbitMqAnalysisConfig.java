@@ -23,13 +23,13 @@ public class RabbitMqAnalysisConfig {
 
     // ── Summary ────────────────────────────────────────────────────────────
 
-    public static final String SUMMARY_EXCHANGE    = "summary.events";
-    public static final String SUMMARY_QUEUE       = "summary.events.queue";
+    public static final String SUMMARY_EXCHANGE = "summary.events";
+    public static final String SUMMARY_QUEUE = "summary.events.queue";
     public static final String SUMMARY_ROUTING_KEY = "summary.completed";
-    public static final String SUMMARY_DLQ         = "summary.events.dlq";
-    public static final String SUMMARY_DLX         = "summary.events.dlx";
+    public static final String SUMMARY_DLQ = "summary.events.dlq";
+    public static final String SUMMARY_DLX = "summary.events.dlx";
 
-     // ── Beans — Summary ────────────────────────────────────────────────────
+    // ── Beans — Summary ────────────────────────────────────────────────────
 
     @Bean
     public TopicExchange summaryExchange() {

@@ -23,11 +23,11 @@ public class RabbitMqTranscriptionConfig {
 
     // ── Transcription ──────────────────────────────────────────────────────
 
-    public static final String TRANSCRIPTION_EXCHANGE       = "transcription.events";
-    public static final String TRANSCRIPTION_QUEUE          = "transcription.events.queue";
-    public static final String TRANSCRIPTION_ROUTING_KEY    = "transcription.completed";
-    public static final String TRANSCRIPTION_DLQ            = "transcription.events.dlq";
-    public static final String TRANSCRIPTION_DLX            = "transcription.events.dlx";
+    public static final String TRANSCRIPTION_EXCHANGE = "transcription.events";
+    public static final String TRANSCRIPTION_QUEUE = "transcription.events.queue";
+    public static final String TRANSCRIPTION_ROUTING_KEY = "transcription.completed";
+    public static final String TRANSCRIPTION_DLQ = "transcription.events.dlq";
+    public static final String TRANSCRIPTION_DLX = "transcription.events.dlx";
 
     // ── Beans — Transcription ──────────────────────────────────────────────
 

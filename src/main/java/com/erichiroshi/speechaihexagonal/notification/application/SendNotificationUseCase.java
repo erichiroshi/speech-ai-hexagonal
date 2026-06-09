@@ -3,7 +3,6 @@ package com.erichiroshi.speechaihexagonal.notification.application;
 import com.erichiroshi.speechaihexagonal.notification.application.port.in.SendNotificationPort;
 import com.erichiroshi.speechaihexagonal.notification.application.port.out.NotificationPort;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.Notification;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -15,11 +14,14 @@ import org.springframework.stereotype.Service;
  * fechado para modificação (use case não muda).
  */
 @Slf4j
-@RequiredArgsConstructor
 @Service
 public class SendNotificationUseCase implements SendNotificationPort {
 
     private final NotificationFactory notificationFactory;
+
+    public SendNotificationUseCase(NotificationFactory notificationFactory) {
+        this.notificationFactory = notificationFactory;
+    }
 
     @Override
     public void execute(Notification notification) {

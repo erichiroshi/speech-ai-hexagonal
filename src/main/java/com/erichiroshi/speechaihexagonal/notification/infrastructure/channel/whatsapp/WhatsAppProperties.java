@@ -11,4 +11,5 @@ public record WhatsAppProperties(
         String apiKey,
         String fromNumber,
         String phoneNumberId
-) {}
+) {
+}

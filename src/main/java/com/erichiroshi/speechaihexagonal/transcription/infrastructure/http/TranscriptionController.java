@@ -4,8 +4,8 @@ import com.erichiroshi.speechaihexagonal.transcription.application.input.Transcr
 import com.erichiroshi.speechaihexagonal.transcription.application.output.TranscriptionOutput;
 import com.erichiroshi.speechaihexagonal.transcription.application.port.in.TranscribeAudioPort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.exception.AudioValidationException;
+import com.erichiroshi.speechaihexagonal.transcription.infrastructure.http.documentation.TranscriptionControllerDocumentation;
 import com.erichiroshi.speechaihexagonal.transcription.infrastructure.http.response.TranscriptionResponse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,12 +15,15 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 
-@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/transcriptions")
-public class TranscriptionController {
+public class TranscriptionController implements TranscriptionControllerDocumentation {
 
     private final TranscribeAudioPort transcribeAudioPort;
+
+    public TranscriptionController(TranscribeAudioPort transcribeAudioPort) {
+        this.transcribeAudioPort = transcribeAudioPort;
+    }
 
     @PostMapping
     public ResponseEntity<TranscriptionResponse> transcription(@RequestPart(name = "file") MultipartFile file) {

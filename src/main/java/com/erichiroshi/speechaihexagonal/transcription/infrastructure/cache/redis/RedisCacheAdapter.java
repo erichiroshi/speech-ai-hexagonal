@@ -2,7 +2,6 @@ package com.erichiroshi.speechaihexagonal.transcription.infrastructure.cache.red
 
 import com.erichiroshi.speechaihexagonal.transcription.application.port.out.TranscriptionCachePort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.model.Transcription;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Primary;
@@ -13,7 +12,6 @@ import java.util.Optional;
 
 @Primary
 @Slf4j
-@RequiredArgsConstructor
 @EnableConfigurationProperties(RedisProperties.class)
 @Component
 public class RedisCacheAdapter implements TranscriptionCachePort {
@@ -22,6 +20,11 @@ public class RedisCacheAdapter implements TranscriptionCachePort {
 
     private final RedisProperties redisProperties;
     private final RedisTemplate<String, Transcription> redisTemplate;
+
+    public RedisCacheAdapter(RedisProperties redisProperties, RedisTemplate<String, Transcription> redisTemplate) {
+        this.redisProperties = redisProperties;
+        this.redisTemplate = redisTemplate;
+    }
 
     @Override
     public Optional<Transcription> findByAudioHash(String audioHash) {

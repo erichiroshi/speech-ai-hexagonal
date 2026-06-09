@@ -4,7 +4,6 @@ import com.erichiroshi.speechaihexagonal.analysis.application.port.out.Transcrip
 import com.erichiroshi.speechaihexagonal.transcription.application.port.out.TranscriptionCachePort;
 import com.erichiroshi.speechaihexagonal.transcription.application.port.out.TranscriptionRepositoryPort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.model.Transcription;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -21,11 +20,15 @@ import java.util.Optional;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class TranscriptionTextAdapter implements TranscriptionTextPort {
 
     private final TranscriptionCachePort transcriptionCachePort;
     private final TranscriptionRepositoryPort transcriptionRepositoryPort;
+
+    public TranscriptionTextAdapter(TranscriptionCachePort transcriptionCachePort, TranscriptionRepositoryPort transcriptionRepositoryPort) {
+        this.transcriptionCachePort = transcriptionCachePort;
+        this.transcriptionRepositoryPort = transcriptionRepositoryPort;
+    }
 
     @Override
     public Optional<String> findTextByAudioHash(String audioHash) {

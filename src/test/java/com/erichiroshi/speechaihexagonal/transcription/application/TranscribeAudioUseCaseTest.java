@@ -34,11 +34,16 @@ class TranscribeAudioUseCaseTest {
     private static final String FILENAME = "audio.wav";
     private static final String CONTENT_TYPE = "audio/wav";
 
-    @Mock private SpeechToTextPort speechToTextPort;
-    @Mock private TranscriptionRepositoryPort transcriptionRepositoryPort;
-    @Mock private TranscriptionCachePort transcriptionCachePort;
-    @Mock private TranscriptionEventPublisherPort eventPublisherPort;
-    @Mock private TranscriptionMetricsPort metrics;
+    @Mock
+    private SpeechToTextPort speechToTextPort;
+    @Mock
+    private TranscriptionRepositoryPort transcriptionRepositoryPort;
+    @Mock
+    private TranscriptionCachePort transcriptionCachePort;
+    @Mock
+    private TranscriptionEventPublisherPort eventPublisherPort;
+    @Mock
+    private TranscriptionMetricsPort metrics;
 
     @InjectMocks
     private TranscribeAudioUseCase useCase;

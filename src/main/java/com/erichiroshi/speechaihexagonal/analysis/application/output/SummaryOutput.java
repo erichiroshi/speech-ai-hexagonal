@@ -11,10 +11,10 @@ import java.util.UUID;
  * @param cached true quando o resumo foi recuperado do cache (Redis hit)
  */
 public record SummaryOutput(
-        UUID    id,
-        String  audioHash,
-        String  summary,
-        String  model,
+        UUID id,
+        String audioHash,
+        String summary,
+        String model,
         boolean cached,
         Instant createdAt
 ) {

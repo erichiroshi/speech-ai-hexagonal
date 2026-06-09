@@ -122,7 +122,7 @@ class GlobalExceptionHandlerTest {
         assertEquals("Transcrição não encontrada", result.getTitle());
         assert result.getProperties() != null;
         assertEquals(audioHash, result.getProperties().get("audioHash"));
-         assertEquals(URI.create("/errors/transcription-not-found"), result.getType());
+        assertEquals(URI.create("/errors/transcription-not-found"), result.getType());
     }
 
     @Test

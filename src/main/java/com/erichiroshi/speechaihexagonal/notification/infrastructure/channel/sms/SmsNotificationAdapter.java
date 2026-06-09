@@ -4,7 +4,6 @@ import com.erichiroshi.speechaihexagonal.notification.application.port.out.Notif
 import com.erichiroshi.speechaihexagonal.notification.domain.exception.NotificationException;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.Notification;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.NotificationChannel;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -30,12 +29,16 @@ import java.util.Map;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @EnableConfigurationProperties(SmsProperties.class)
 public class SmsNotificationAdapter implements NotificationPort {
 
-    private final RestClient    restClient;
+    private final RestClient restClient;
     private final SmsProperties smsProperties;
+
+    public SmsNotificationAdapter(RestClient restClient, SmsProperties smsProperties) {
+        this.restClient = restClient;
+        this.smsProperties = smsProperties;
+    }
 
     @Override
     public NotificationChannel channel() {
@@ -53,7 +56,7 @@ public class SmsNotificationAdapter implements NotificationPort {
                     .uri(smsProperties.providerUrl())
                     .header("Authorization", "Bearer " + smsProperties.apiKey())
                     .body(Map.of(
-                            "to",   notification.getRecipient(),
+                            "to", notification.getRecipient(),
                             "from", smsProperties.fromNumber(),
                             "body", smsText))
                     .retrieve()

@@ -6,9 +6,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
@@ -16,8 +14,6 @@ import java.util.UUID;
 
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
 @Entity
 @Table(name = "transcriptions")
 public class TranscriptionEntity {
@@ -34,6 +30,16 @@ public class TranscriptionEntity {
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    public TranscriptionEntity(UUID id, String audioHash, String transcription, LocalDateTime createdAt) {
+        this.id = id;
+        this.audioHash = audioHash;
+        this.transcription = transcription;
+        this.createdAt = createdAt;
+    }
+
+    public TranscriptionEntity() {
+    }
 
     public static TranscriptionEntity toEntity(Transcription transcription) {
         return new TranscriptionEntity(

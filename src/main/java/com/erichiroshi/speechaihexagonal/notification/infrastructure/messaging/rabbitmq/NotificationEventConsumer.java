@@ -6,7 +6,6 @@ import com.erichiroshi.speechaihexagonal.notification.domain.model.Notification;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.NotificationChannel;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.NotificationType;
 import com.erichiroshi.speechaihexagonal.transcription.domain.event.TranscriptionCompletedEvent;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -24,12 +23,16 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @EnableConfigurationProperties(NotificationProperties.class)
 public class NotificationEventConsumer {
 
-    private final SendNotificationPort    sendNotificationPort;
-    private final NotificationProperties  properties;
+    private final SendNotificationPort sendNotificationPort;
+    private final NotificationProperties properties;
+
+    public NotificationEventConsumer(SendNotificationPort sendNotificationPort, NotificationProperties properties) {
+        this.sendNotificationPort = sendNotificationPort;
+        this.properties = properties;
+    }
 
     @RabbitListener(queues = NotificationRabbitMqConfig.NOTIFICATION_TRANSCRIPTION_QUEUE)
     public void onTranscriptionCompleted(TranscriptionCompletedEvent event) {
@@ -81,7 +84,7 @@ public class NotificationEventConsumer {
     private String buildTranscriptionMessage(TranscriptionCompletedEvent event) {
         return """
                 Sua transcrição de áudio foi concluída com sucesso.
-
+                
                 Arquivo: %s
                 Hash: %s
                 Reutilizada do cache: %s
@@ -90,17 +93,17 @@ public class NotificationEventConsumer {
                 event.fileName(),
                 event.audioHash(),
                 event.fromCache() ? "Sim" : "Não",
-                truncate(event.text(), 200));
+                truncate(event.text()));
     }
 
     private String buildSummaryMessage(SummaryCompletedEvent event) {
         return """
                 O resumo da sua transcrição foi gerado com sucesso.
-
+                
                 Hash: %s
                 Modelo: %s
                 Reutilizado do cache: %s
-
+                
                 Resumo:
                 %s
                 """.formatted(
@@ -110,8 +113,8 @@ public class NotificationEventConsumer {
                 event.summaryText());
     }
 
-    private String truncate(String text, int max) {
+    private String truncate(String text) {
         if (text == null) return "";
-        return text.length() <= max ? text : text.substring(0, max) + "...";
+        return text.length() <= 200 ? text : text.substring(0, 200) + "...";
     }
 }

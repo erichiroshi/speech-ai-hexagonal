@@ -10,4 +10,5 @@ public record SmsProperties(
         String providerUrl,
         String apiKey,
         String fromNumber
-) {}
+) {
+}

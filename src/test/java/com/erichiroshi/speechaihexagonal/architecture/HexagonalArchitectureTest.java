@@ -16,33 +16,33 @@ import static com.tngtech.archunit.library.Architectures.onionArchitecture;
 public class HexagonalArchitectureTest {
 
     // Globais (Usando caminhos mais precisos para evitar falsos positivos)
-    private static final String ANY_DOMAIN         = "..domain..";
-    private static final String ANY_APPLICATION    = "..application..";
+    private static final String ANY_DOMAIN = "..domain..";
+    private static final String ANY_APPLICATION = "..application..";
     private static final String ANY_INFRASTRUCTURE = "..infrastructure..";
-    private static final String ANY_EVENT          = "..domain.event..";
-    private static final String ANY_EXCEPTION      = "..exception..";
+    private static final String ANY_EVENT = "..domain.event..";
+    private static final String ANY_EXCEPTION = "..exception..";
 
     // Bounded Context: Transcription
     private static final String TRANSCRIPTION_DOMAIN = "..transcription.domain..";
-    private static final String TRANSCRIPTION_APP    = "..transcription.application..";
+    private static final String TRANSCRIPTION_APP = "..transcription.application..";
 
     // Bounded Context: Analysis
-    private static final String ANALYSIS_DOMAIN      = "..analysis.domain..";
-    private static final String ANALYSIS_APP         = "..analysis.application..";
+    private static final String ANALYSIS_DOMAIN = "..analysis.domain..";
+    private static final String ANALYSIS_APP = "..analysis.application..";
 
     // Bounded Context: Notification
-    private static final String NOTIFICATION_DOMAIN  = "..notification.domain..";
-    private static final String NOTIFICATION_APP     = "..notification.application..";
+    private static final String NOTIFICATION_DOMAIN = "..notification.domain..";
+    private static final String NOTIFICATION_APP = "..notification.application..";
 
     // Frameworks externas
-    private static final String PKG_SPRING      = "org.springframework..";
+    private static final String PKG_SPRING = "org.springframework..";
     private static final String PKG_JAKARTA_JPA = "jakarta.persistence..";
-    private static final String PKG_JACKSON      = "com.fasterxml.jackson..";
+    private static final String PKG_JACKSON = "com.fasterxml.jackson..";
     private static final String PKG_RESILIENCE4J = "io.github.resilience4j..";
-    private static final String PKG_MICROMETER   = "io.micrometer..";
-    private static final String PKG_SPRING_AI    = "org.springframework.ai..";
-    private static final String PKG_REDIS        = "org.springframework.data.redis..";
-    private static final String PKG_LOMBOK        = "lombok..";
+    private static final String PKG_MICROMETER = "io.micrometer..";
+    private static final String PKG_SPRING_AI = "org.springframework.ai..";
+    private static final String PKG_REDIS = "org.springframework.data.redis..";
+    private static final String PKG_LOMBOK = "lombok..";
 
 
     @ArchTest
@@ -250,12 +250,12 @@ public class HexagonalArchitectureTest {
     // ── Eventos ──────────────────
     @ArchTest
     public static final ArchRule eventos_devem_terminar_com_event =
-        classes()
-            .that()
-            .resideInAPackage(ANY_EVENT)
-            .should()
-            .haveSimpleNameEndingWith("Event")
-            .because("Eventos de domínio devem seguir uma nomenclatura consistente para facilitar identificação e manutenção");
+            classes()
+                    .that()
+                    .resideInAPackage(ANY_EVENT)
+                    .should()
+                    .haveSimpleNameEndingWith("Event")
+                    .because("Eventos de domínio devem seguir uma nomenclatura consistente para facilitar identificação e manutenção");
 
 
     // ── Exceptions ──────────────────
@@ -306,5 +306,46 @@ public class HexagonalArchitectureTest {
                     .should().dependOnClassesThat().resideInAPackage(TRANSCRIPTION_DOMAIN)
                     .orShould().dependOnClassesThat().resideInAPackage(ANALYSIS_DOMAIN)
                     .because("Domínios de bounded contexts distintos não se acoplam diretamente");
+
+    // ── Documentação OpenAPI ──────────────────────────────────────────────────
+
+    @ArchTest
+    public static final ArchRule interfaces_de_documentacao_devem_residir_no_pacote_documentation =
+            classes().that().haveSimpleNameEndingWith("Documentation")
+                    .should().resideInAPackage("..documentation..")
+                    .because("Interfaces de documentação OpenAPI devem ficar em pacote documentation/ " +
+                            "para manter controllers livres de anotações Swagger");
+
+    @ArchTest
+    public static final ArchRule controllers_devem_implementar_interface_de_documentacao =
+            classes().that().areAnnotatedWith(org.springframework.web.bind.annotation.RestController.class)
+                    .should().implement(com.tngtech.archunit.base.DescribedPredicate.<com.tngtech.archunit.core.domain.JavaClass>describe(
+                            "interface de documentação",
+                            interfaceClass -> interfaceClass.getSimpleName().contains("Documentation")))
+                    .because("Todo @RestController deve implementar uma interface de documentação " +
+                            "para manter separação entre lógica HTTP e anotações OpenAPI");
+
+    // ── Regras para blindar o mapeamento nos DTOs ──────────────────
+
+    @ArchTest
+    public static final ArchRule dto_devem_residir_na_infraestrutura_ou_aplicacao = classes()
+            .that().haveSimpleNameEndingWith("Request")
+            .or().haveSimpleNameEndingWith("Input")
+            .or().haveSimpleNameEndingWith("Response")
+            .or().haveSimpleNameEndingWith("Output")
+            .or().haveSimpleNameEndingWith("DTO")
+            .should().resideInAnyPackage(ANY_INFRASTRUCTURE, ANY_APPLICATION)
+            .because("DTOs de entrada/saída pertencem às camadas externas ou de aplicação, nunca ao domínio");
+
+    @ArchTest
+    public static final ArchRule dominio_nunca_deve_conhecer_dto = noClasses()
+            .that().resideInAPackage(ANY_DOMAIN)
+            .should().dependOnClassesThat().haveSimpleNameEndingWith("Request")
+            .orShould().dependOnClassesThat().haveSimpleNameEndingWith("Input")
+            .orShould().dependOnClassesThat().haveSimpleNameEndingWith("Response")
+            .orShould().dependOnClassesThat().haveSimpleNameEndingWith("Output")
+            .orShould().dependOnClassesThat().haveSimpleNameEndingWith("DTO")
+            .because("O domínio deve ser rico e autossuficiente. O mapeamento do DTO para o Domínio deve acontecer no DTO ou na camada de aplicação");
+
 
 }

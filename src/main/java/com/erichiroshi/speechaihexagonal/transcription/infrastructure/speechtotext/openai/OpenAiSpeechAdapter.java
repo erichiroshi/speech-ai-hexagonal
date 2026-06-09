@@ -3,7 +3,6 @@ package com.erichiroshi.speechaihexagonal.transcription.infrastructure.speechtot
 import com.erichiroshi.speechaihexagonal.transcription.application.port.out.SpeechToTextPort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.exception.SpeechToTextException;
 import com.erichiroshi.speechaihexagonal.transcription.domain.model.Transcription;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.audio.transcription.AudioTranscriptionResponse;
@@ -36,13 +35,17 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @Primary
-@RequiredArgsConstructor
 @ConditionalOnProperty(name = "speech.provider", havingValue = "openai")
 @EnableConfigurationProperties(OpenAiSpeechProperties.class)
 public class OpenAiSpeechAdapter implements SpeechToTextPort {
 
     private final OpenAiAudioTranscriptionModel transcriptionModel;
     private final OpenAiSpeechProperties properties;
+
+    public OpenAiSpeechAdapter(OpenAiAudioTranscriptionModel transcriptionModel, OpenAiSpeechProperties properties) {
+        this.transcriptionModel = transcriptionModel;
+        this.properties = properties;
+    }
 
     @Override
     public Transcription transcribe(byte[] audioBytes, String fileName, String contentType) {

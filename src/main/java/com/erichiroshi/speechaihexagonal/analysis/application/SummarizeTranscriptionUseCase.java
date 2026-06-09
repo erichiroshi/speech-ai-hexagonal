@@ -10,7 +10,6 @@ import com.erichiroshi.speechaihexagonal.analysis.domain.event.SummaryCompletedE
 import com.erichiroshi.speechaihexagonal.analysis.domain.exception.AnalysisUnavailableException;
 import com.erichiroshi.speechaihexagonal.analysis.domain.exception.TranscriptionNotFoundException;
 import com.erichiroshi.speechaihexagonal.analysis.domain.model.Summary;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -31,17 +30,23 @@ import java.util.Optional;
  * <p>Completamente desacoplado de Ollama, Redis e do contexto transcription/.
  */
 @Slf4j
-@RequiredArgsConstructor
 @Service
 public class SummarizeTranscriptionUseCase implements SummarizeTranscriptionPort {
 
     private final TranscriptionTextPort transcriptionTextPort;
-    private final LanguageModelPort     languageModelPort;
-    private final SummaryStorePort      summaryStorePort;
+    private final LanguageModelPort languageModelPort;
+    private final SummaryStorePort summaryStorePort;
     private final SummaryEventPublisherPort eventPublisherPort;
 
     @Value("${app.analysis.ollama.model:llama3.2:1b}")
     private String model;
+
+    public SummarizeTranscriptionUseCase(TranscriptionTextPort transcriptionTextPort, LanguageModelPort languageModelPort, SummaryStorePort summaryStorePort, SummaryEventPublisherPort eventPublisherPort) {
+        this.transcriptionTextPort = transcriptionTextPort;
+        this.languageModelPort = languageModelPort;
+        this.summaryStorePort = summaryStorePort;
+        this.eventPublisherPort = eventPublisherPort;
+    }
 
     @Override
     public SummaryOutput execute(String audioHash) {
@@ -101,7 +106,7 @@ public class SummarizeTranscriptionUseCase implements SummarizeTranscriptionPort
                 Gere um resumo conciso e objetivo do seguinte texto transcrito.
                 O resumo deve ter entre 3 e 5 frases, capturando os pontos principais.
                 Responda apenas com o resumo, sem introduções ou explicações adicionais.
-
+                
                 Texto transcrito:
                 %s
                 """.formatted(transcriptionText);

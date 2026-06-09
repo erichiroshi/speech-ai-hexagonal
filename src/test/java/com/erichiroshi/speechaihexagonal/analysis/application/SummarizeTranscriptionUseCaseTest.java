@@ -28,17 +28,21 @@ import static org.mockito.Mockito.*;
 @DisplayName("SummarizeTranscriptionUseCase")
 class SummarizeTranscriptionUseCaseTest {
 
-    @Mock private TranscriptionTextPort transcriptionTextPort;
-    @Mock private LanguageModelPort     languageModelPort;
-    @Mock private SummaryStorePort      summaryStorePort;
-    @Mock private SummaryEventPublisherPort eventPublisherPort;
+    @Mock
+    private TranscriptionTextPort transcriptionTextPort;
+    @Mock
+    private LanguageModelPort languageModelPort;
+    @Mock
+    private SummaryStorePort summaryStorePort;
+    @Mock
+    private SummaryEventPublisherPort eventPublisherPort;
 
     @InjectMocks
     private SummarizeTranscriptionUseCase useCase;
 
     private static final String AUDIO_HASH = "a".repeat(64);
-    private static final String TEXT       = "Texto longo da transcrição de áudio para teste.";
-    private static final String SUMMARY    = "Resumo conciso do texto transcrito.";
+    private static final String TEXT = "Texto longo da transcrição de áudio para teste.";
+    private static final String SUMMARY = "Resumo conciso do texto transcrito.";
 
     private static Summary fakeSummary() {
         return Summary.newSummary(AUDIO_HASH, SUMMARY, "qwen2.5:0.5b");

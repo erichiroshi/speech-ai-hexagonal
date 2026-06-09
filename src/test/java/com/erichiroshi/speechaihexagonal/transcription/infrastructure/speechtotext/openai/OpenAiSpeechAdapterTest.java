@@ -29,7 +29,7 @@ class OpenAiSpeechAdapterTest {
     private OpenAiSpeechAdapter adapter;
 
     private static final byte[] AUDIO_BYTES = "fake-audio-bytes".getBytes();
-    private static final String FILENAME    = "audio.wav";
+    private static final String FILENAME = "audio.wav";
     private static final String CONTENT_TYPE = "audio/wav";
 
     @BeforeEach

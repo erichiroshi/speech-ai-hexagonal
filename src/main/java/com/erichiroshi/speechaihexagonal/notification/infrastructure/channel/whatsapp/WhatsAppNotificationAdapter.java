@@ -4,7 +4,6 @@ import com.erichiroshi.speechaihexagonal.notification.application.port.out.Notif
 import com.erichiroshi.speechaihexagonal.notification.domain.exception.NotificationException;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.Notification;
 import com.erichiroshi.speechaihexagonal.notification.domain.model.NotificationChannel;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -31,12 +30,16 @@ import java.util.Map;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @EnableConfigurationProperties(WhatsAppProperties.class)
 public class WhatsAppNotificationAdapter implements NotificationPort {
 
     private final WhatsAppProperties waProperties;
-    private final RestClient         restClient;
+    private final RestClient restClient;
+
+    public WhatsAppNotificationAdapter(WhatsAppProperties waProperties, RestClient restClient) {
+        this.waProperties = waProperties;
+        this.restClient = restClient;
+    }
 
     @Override
     public NotificationChannel channel() {
@@ -51,7 +54,7 @@ public class WhatsAppNotificationAdapter implements NotificationPort {
             // Payload compatível com Meta Cloud API e Twilio WhatsApp
             Map<String, Object> payload = Map.of(
                     "messaging_product", "whatsapp",
-                    "to",   notification.getRecipient(),
+                    "to", notification.getRecipient(),
                     "type", "text",
                     "text", Map.of("body", buildWaText(notification))
             );

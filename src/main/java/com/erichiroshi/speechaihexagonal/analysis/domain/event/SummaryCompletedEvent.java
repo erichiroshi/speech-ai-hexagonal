@@ -8,9 +8,9 @@ import java.time.Instant;
  * <p>Carrega dados necessários para notificações da fase seguinte.
  */
 public record SummaryCompletedEvent(
-        String  audioHash,
-        String  summaryText,
-        String  model,
+        String audioHash,
+        String summaryText,
+        String model,
         boolean fromCache,
         Instant occurredAt
 ) {

@@ -25,9 +25,12 @@ class RedisCacheAdapterTest {
     private final String audioHash = "abc123hash";
     private final String expectedKey = "transcription:abc123hash";
 
-    @Mock private RedisProperties properties;
-    @Mock private RedisTemplate<String, Transcription> redisTemplate;
-    @Mock private ValueOperations<String, Transcription> valueOperations;
+    @Mock
+    private RedisProperties properties;
+    @Mock
+    private RedisTemplate<String, Transcription> redisTemplate;
+    @Mock
+    private ValueOperations<String, Transcription> valueOperations;
 
     @InjectMocks
     private RedisCacheAdapter cacheAdapter;

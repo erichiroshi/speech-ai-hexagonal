@@ -3,18 +3,20 @@ package com.erichiroshi.speechaihexagonal.transcription.infrastructure.persisten
 import com.erichiroshi.speechaihexagonal.transcription.application.port.out.TranscriptionRepositoryPort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.model.Transcription;
 import com.erichiroshi.speechaihexagonal.transcription.infrastructure.persistence.postgres.entity.TranscriptionEntity;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 @Slf4j
-@RequiredArgsConstructor
 @Repository
 public class PostgresRepositoryAdapter implements TranscriptionRepositoryPort {
 
     private final TranscriptionJpaRepository repository;
+
+    public PostgresRepositoryAdapter(TranscriptionJpaRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public Optional<Transcription> findByAudioHash(String audioHash) {

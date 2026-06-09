@@ -8,7 +8,6 @@ import io.github.resilience4j.bulkhead.annotation.Bulkhead;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -40,7 +39,6 @@ import org.springframework.web.client.RestClientException;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @ConditionalOnProperty(name = "speech.provider", havingValue = "speaches", matchIfMissing = true)
 @EnableConfigurationProperties(SpeachesProperties.class)
 public class SpeachesAdapter implements SpeechToTextPort {
@@ -50,6 +48,11 @@ public class SpeachesAdapter implements SpeechToTextPort {
 
     private final RestClient restClient;
     private final SpeachesProperties properties;
+
+    public SpeachesAdapter(RestClient restClient, SpeachesProperties properties) {
+        this.restClient = restClient;
+        this.properties = properties;
+    }
 
     @Override
     @Bulkhead(name = INSTANCE_NAME)
