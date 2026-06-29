@@ -32,7 +32,7 @@ public class Notification {
         this.createdAt = builder.createdAt != null ? builder.createdAt : Instant.now();
     }
 
-    // Mantendo o método estático de conveniência que seus consumidores já utilizam
+    // Mantendo o méto_do estático de conveniência que seus consumidores já utilizam
     public static Notification create(String recipient, String subject, String message,
                                       NotificationChannel channel, NotificationType type, String audioHash) {
         return Notification.builder()

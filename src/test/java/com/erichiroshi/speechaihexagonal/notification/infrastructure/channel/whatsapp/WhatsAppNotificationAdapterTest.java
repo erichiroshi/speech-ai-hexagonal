@@ -78,7 +78,7 @@ class WhatsAppNotificationAdapterTest {
                 .andExpect(jsonPath("$.text.body").value(expectedText))
                 .andRespond(withSuccess());
 
-        // Executa o método sob teste
+        // Executa o méto_do sob teste
         adapter.send(notification);
 
         // Garante que todas as chamadas HTTP configuradas acima realmente aconteceram

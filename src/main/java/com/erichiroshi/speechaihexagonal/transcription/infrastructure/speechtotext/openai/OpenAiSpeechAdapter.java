@@ -70,7 +70,7 @@ public class OpenAiSpeechAdapter implements SpeechToTextPort {
 
             String text = response.getResult().getOutput();
 
-            if (text.isBlank()) {
+            if (text == null || text.isBlank()) {
                 throw new SpeechToTextException("OpenAI Whisper retornou resposta vazia");
             }
 

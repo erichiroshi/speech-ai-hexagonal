@@ -32,9 +32,5 @@ public record NotificationProperties(
             boolean sms,
             boolean whatsapp,
             boolean noOp
-    ) {
-        public Channels {
-            noOp = true;
-        }
-    }
+    ) {}
 }

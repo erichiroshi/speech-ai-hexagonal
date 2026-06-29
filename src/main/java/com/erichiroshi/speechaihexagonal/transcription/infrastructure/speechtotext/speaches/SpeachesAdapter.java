@@ -25,7 +25,7 @@ import org.springframework.web.client.RestClientException;
  *
  * <p>Endpoint alvo: {@code POST /v1/audio/transcriptions} (compatível OpenAI API).
  *
- * <p>Camadas de resiliência (ordem de execução: Bulkhead → CircuitBreaker → Retry → método):
+ * <p>Camadas de resiliência (ordem de execução: Bulkhead → CircuitBreaker → Retry → méto_do):
  * <ul>
  *   <li>{@code @Bulkhead} — limita chamadas simultâneas (max 10). Rejeita imediatamente
  *       se todas as threads estiverem ocupadas, evitando cascata de lentidão.</li>

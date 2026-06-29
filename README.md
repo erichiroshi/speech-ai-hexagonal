@@ -20,7 +20,8 @@
   <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis">
   <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white" alt="RabbitMQ">
   <img src="https://img.shields.io/badge/Resilience4j-informational?style=flat-square" alt="Resilience4j">
-  <img src="https://img.shields.io/badge/Spring%20AI-1.0-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring AI">
+  <img src="https://img.shields.io/badge/Spring%20AI-2.0.0--M5-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring AI">
+  <img src="https://img.shields.io/badge/OpenAPI-Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="OpenAPI Swagger">
   <img src="https://img.shields.io/badge/Jacoco-70%25-brightgreen?style=flat-square" alt="Jacoco">
   <img src="https://img.shields.io/badge/SonarCloud-passing-4E9BCD?style=flat-square&logo=sonarcloud&logoColor=white" alt="SonarCloud">
   <img src="https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
@@ -46,6 +47,7 @@
 - [📡 Endpoints](#-endpoints)
   - [`POST /api/transcriptions`](#post-apitranscriptions)
   - [`POST /api/transcriptions/{audioHash}/analysis`](#post-apitranscriptionsaudiohashanalysis)
+  - [📘 Documentação interativa (Swagger UI)](#-documentação-interativa-swagger-ui)
 - [🔧 Variáveis de ambiente](#-variáveis-de-ambiente)
 - [📊 Observabilidade](#-observabilidade)
   - [Métricas customizadas](#métricas-customizadas)
@@ -73,6 +75,7 @@
 | **9**  | Spring AI + Ollama — resumo por LLM local (bounded context `analysis/`)                  | ✅ `v9.3.0`  |
 | **10** | RabbitMQ — eventos de domínio · DLQ · consumers de auditoria                             | ✅ `v10.2.0` |
 | **11** | Notificações multicanal — Email · SMS · WhatsApp (bounded context `notification/`)        | ✅ `v11.5.0` |
+| **12** | Documentação OpenAPI/Swagger — interfaces de documentação desacopladas dos controllers    | ✅ `v12.1.0` |
 
 ---
 
@@ -97,6 +100,7 @@
 | Java             | 25             | Linguagem                                |
 | Spring Boot      | 4.0.6          | Framework web + DI                       |
 | Spring AI        | 2.0.0-M5       | Integração com OpenAI e Ollama           |
+| SpringDoc        | 2.8.8          | Documentação OpenAPI/Swagger UI          |
 | Speaches         | latest-cuda    | Servidor Whisper local (transcrição)     |
 | PostgreSQL       | 16             | Persistência                             |
 | Redis            | 8              | Cache distribuído                        |
@@ -255,6 +259,20 @@ curl -X POST http://localhost:8080/api/transcriptions/{audioHash}/analysis | jq 
 
 ---
 
+### 📘 Documentação interativa (Swagger UI)
+
+Todos os endpoints estão documentados via OpenAPI 3, com exemplos de request/response e descrições de cada código de status.
+
+| Recurso         | URL local                                         |
+|-----------------|----------------------------------------------------|
+| Swagger UI       | `http://localhost:8080/swagger-ui.html`           |
+| OpenAPI JSON     | `http://localhost:8080/v3/api-docs`               |
+| OpenAPI YAML     | `http://localhost:8080/v3/api-docs.yaml`          |
+
+As anotações Swagger (`@Operation`, `@ApiResponses`, `@Parameter`) ficam isoladas em interfaces `*ControllerDocumentation`, mantendo os controllers livres de anotações de documentação — cada controller implementa sua interface correspondente.
+
+---
+
 ## 🔧 Variáveis de ambiente
 
 Copie `.env.example` para `.env` e ajuste conforme necessário.
@@ -266,7 +284,6 @@ Copie `.env.example` para `.env` e ajuste conforme necessário.
 | `DB_PASSWORD`               | `speech_pass`                            | Senha do PostgreSQL                    |
 | `REDIS_HOST`                | `redis`                                  | Host do Redis                          |
 | `REDIS_PORT`                | `6379`                                   | Porta do Redis                         |
-| `CACHE_TTL`                 | `24h`                                    | TTL das transcrições no Redis          |
 | `RABBITMQ_HOST`             | `rabbitmq`                               | Host do RabbitMQ                       |
 | `RABBITMQ_PORT`             | `5672`                                   | Porta AMQP do RabbitMQ                 |
 | `RABBITMQ_USER`             | `guest`                                  | Usuário do RabbitMQ                    |
@@ -277,7 +294,8 @@ Copie `.env.example` para `.env` e ajuste conforme necessário.
 | `OPENAI_API_KEY`            | —                                        | Chave da API OpenAI (provider openai)  |
 | `OPENAI_MODEL`              | `whisper-1`                              | Modelo OpenAI para transcrição         |
 | `OLLAMA_BASE_URL`           | `http://ollama:11434`                    | URL do servidor Ollama                 |
-| `OLLAMA_MODEL`              | `llama3.2:1b`                           | Modelo Ollama para resumo              |
+| `OLLAMA_MODEL`              | **obrigatória** (ex: `llama3.2:1b`)      | Modelo Ollama para resumo — sem fallback em produção |
+| `CACHE_TTL`                 | `24` (horas)                             | TTL das transcrições no Redis (duração em horas) |
 | `SUMMARY_TTL`               | `72h`                                    | TTL dos resumos no Redis               |
 | `ZIPKIN_ENDPOINT`           | `http://zipkin:9411/api/v2/spans`        | Endpoint do Zipkin                     |
 | `SMTP_HOST`                 | `smtp.gmail.com`                         | Host SMTP para e-mail                  |
@@ -287,9 +305,11 @@ Copie `.env.example` para `.env` e ajuste conforme necessário.
 | `NOTIFICATION_EMAIL_ENABLED`| `false`                                  | Habilita canal de e-mail               |
 | `NOTIFICATION_SMS_ENABLED`  | `false`                                  | Habilita canal de SMS                  |
 | `NOTIFICATION_WA_ENABLED`   | `false`                                  | Habilita canal de WhatsApp             |
+| `NOTIFICATION_NO_OP_ENABLED`| `true`                                   | Habilita canal NO_OP (log apenas, útil em dev) |
 | `NOTIFICATION_EMAIL`        | —                                        | Destinatário das notificações por e-mail |
 | `NOTIFICATION_SMS_NUMBER`   | —                                        | Destinatário das notificações por SMS  |
 | `NOTIFICATION_WHATSAPP_NUMBER` | —                                     | Destinatário das notificações por WhatsApp |
+| `NOTIFICATION_NO_OP_EMAIL`  | `noOp@speech-ai.com`                     | Destinatário fictício do canal NO_OP   |
 | `SONAR_TOKEN`               | —                                        | Token SonarCloud                       |
 
 ---
@@ -338,13 +358,17 @@ Todos os traces são coletados (`sampling.probability=1.0`) e enviados ao Zipkin
 | `TranscribeAudioUseCaseTest` | Unitário | JUnit 5 + Mockito |
 | `SummarizeTranscriptionUseCaseTest` | Unitário | JUnit 5 + Mockito |
 | `SendNotificationUseCaseTest` | Unitário | JUnit 5 + Mockito |
+| `EmailNotificationAdapterTest` / `SmsNotificationAdapterTest` / `WhatsAppNotificationAdapterTest` | Unitário | JUnit 5 + Mockito |
+| `NotificationEventConsumerTest` | Unitário | JUnit 5 + Mockito |
+| `OpenAiSpeechAdapterTest` | Unitário | JUnit 5 + Mockito |
+| `OllamaLanguageModelAdapterTest` | Unitário | JUnit 5 + Mockito |
 | `TranscriptionControllerTest` | Slice | `@WebMvcTest` + `@MockitoBean` |
 | `AnalysisControllerTest` | Slice | `@WebMvcTest` + `@MockitoBean` |
 | `SpeachesAdapterTest` | Unitário + HTTP mock | MockWebServer |
 | `SpeachesAdapterResilienceIT` | Integração | WireMock + CircuitBreakerRegistry |
-| `RedisCacheAdapterIT` | Integração | Testcontainers Redis |
+| `RedisCacheAdapterIT` / `RedisStoreAdapterIT` | Integração | Testcontainers Redis |
 | `PostgresRepositoryAdapterTest` | Integração | Testcontainers PostgreSQL |
-| `TranscriptionEventPublisherIT` | Integração | Testcontainers RabbitMQ |
+| `TranscriptionEventPublisherIT` / `SummaryEventPublisherIT` | Integração | Testcontainers RabbitMQ |
 | `HexagonalArchitectureTest` | Arquitetural | ArchUnit |
 
 ---
@@ -366,6 +390,7 @@ speech-ai-hexagonal/
 │   │   │   └── TranscribeAudioUseCase.java
 │   │   └── infrastructure/
 │   │       ├── http/                   ← Controller, Response, GlobalExceptionHandler, MdcLoggingFilter
+│   │       │   └── documentation/      ← TranscriptionControllerDocumentation (anotações OpenAPI)
 │   │       ├── persistence/            ← PostgresRepositoryAdapter, TranscriptionEntity
 │   │       ├── cache/                  ← RedisCacheAdapter, InMemoryCacheAdapter
 │   │       ├── speechtotext/           ← SpeachesAdapter, OpenAiSpeechAdapter
@@ -382,6 +407,7 @@ speech-ai-hexagonal/
 │   │   │   └── SummarizeTranscriptionUseCase.java
 │   │   └── infrastructure/
 │   │       ├── http/                   ← AnalysisController, AnalysisResponse
+│   │       │   └── documentation/      ← AnalysisControllerDocumentation (anotações OpenAPI)
 │   │       ├── llm/ollama/             ← OllamaLanguageModelAdapter
 │   │       ├── cache/redis/            ← RedisStoreAdapter, TranscriptionTextAdapter
 │   │       └── messaging/              ← RabbitMqSummaryEventPublisher, SummaryAuditConsumer
@@ -398,6 +424,7 @@ speech-ai-hexagonal/
 │   │       ├── channel/                ← EmailNotificationAdapter, SmsNotificationAdapter, WhatsAppNotificationAdapter, NoOpNotificationAdapter
 │   │       └── messaging/              ← NotificationEventConsumer, NotificationRabbitMqConfig
 │   └── shared/
+│       ├── config/OpenApiConfig.java    ← Metadados OpenAPI globais + segurança JWT preparada
 │       └── rabbitmq/RabbitMqConfig.java ← RabbitTemplate + serialização JSON
 ├── src/test/
 │   └── architecture/HexagonalArchitectureTest.java

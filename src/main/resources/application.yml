@@ -129,12 +129,12 @@ app:
     email-recipient: ${NOTIFICATION_EMAIL:}
     sms-recipient: ${NOTIFICATION_SMS_NUMBER:}
     whatsapp-recipient: ${NOTIFICATION_WHATSAPP_NUMBER:}
-    no_opRecipient: ${NOTIFICATION_NO_OP_EMAIL:noOp@speech-ai.com}
+    no-op-recipient: ${NOTIFICATION_NO_OP_EMAIL:noOp@speech-ai.com}
     channels:
       email: ${NOTIFICATION_EMAIL_ENABLED:false}
       sms: ${NOTIFICATION_SMS_ENABLED:false}
       whatsapp: ${NOTIFICATION_WA_ENABLED:false}
-      no_op: ${NOTIFICATION_NO_OP_ENABLED:true}
+      no-op: ${NOTIFICATION_NO_OP_ENABLED:true}
     email:
       from: ${NOTIFICATION_EMAIL_FROM:noreply@speech-ai.com}
     sms:
@@ -185,6 +185,7 @@ resilience4j:
           - java.io.IOException
           - java.util.concurrent.TimeoutException
         ignore-exceptions:
+          - com.erichiroshi.speechaihexagonal.transcription.domain.exception.SpeechToTextException
 
   bulkhead:
     instances:
