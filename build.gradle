@@ -9,7 +9,7 @@ plugins {
 }
 
 group = 'com.erichiroshi'
-version = '12.1.0'
+version = '13.1.0'
 description = 'Serviço de transcrição de áudio com análise inteligente via LLM'
 
 java {
@@ -28,6 +28,7 @@ ext {
     logbackencoderVersion = '9.0'
     springAiVersion       = '2.0.0-M5'
     springdocVersion      = '3.0.3'
+    jjwtVersion           = '0.13.0'
 
     testcontainersVersion = '2.0.4'
     wireMockVersion       = '3.13.0'
@@ -77,6 +78,15 @@ dependencies {
     // Documentação OpenAPI / Swagger UI
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
 
+    // Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // JWT
+    implementation platform("io.jsonwebtoken:jjwt-bom:${jjwtVersion}")
+    implementation 'io.jsonwebtoken:jjwt-api'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson'
+
     // Test
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -93,6 +103,7 @@ dependencies {
     testImplementation platform("com.squareup.okhttp3:okhttp-bom:${okhttpVersion}")
     testImplementation 'com.squareup.okhttp3:mockwebserver'
     testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
 }
 
 ext {

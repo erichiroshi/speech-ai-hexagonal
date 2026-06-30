@@ -20,6 +20,30 @@ spring:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
 
+  # ── Security JWT ──────────────────────────────────────────────────────────────────
+  security:
+    jwt:
+      secret: ${JWT_SECRET:3cfa76ef129374182abcde98712345fa67890bbcdeffeeddaa1234567890abcdef}
+      expiration: ${JWT_EXPIRATION:900}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800}
+
+    # ── Cors ──────────────────────────────────────────────────────────────────
+    cors:
+      allowed-origins:
+        - "https://suaempresa.com"
+        - "http://localhost:8080"
+        - "null"
+      allowed-methods:
+        - "GET"
+        - "POST"
+        - "PUT"
+        - "DELETE"
+        - "OPTIONS"
+      allowed-headers:
+        - "Authorization"
+        - "Content-Type"
+      allow-credentials: true
+
   ai:
     openai:
       api-key: ${OPENAI_API_KEY:openai_key_dev}

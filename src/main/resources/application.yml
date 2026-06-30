@@ -62,6 +62,29 @@ spring:
           max-attempts: 3
         acknowledge-mode: auto
 
+  # ── Security JWT ──────────────────────────────────────────────────────────────────
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration: ${JWT_EXPIRATION}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION}
+
+    # ── Cors ──────────────────────────────────────────────────────────────────
+    cors:
+      allowed-origins:
+        - "https://suaempresa.com"
+        - "http://localhost:8080"
+      allowed-methods:
+        - "GET"
+        - "POST"
+        - "PUT"
+        - "DELETE"
+        - "OPTIONS"
+      allowed-headers:
+        - "Authorization"
+        - "Content-Type"
+      allow-credentials: true
+
   # ── Spring Mail (SMTP) ────────────────────────────────────────────────────────
   mail:
     host: ${SMTP_HOST:smtp.gmail.com}

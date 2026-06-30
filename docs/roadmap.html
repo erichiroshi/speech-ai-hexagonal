@@ -28,7 +28,7 @@
     .task-item {
       display: flex; align-items: flex-start; gap: 10px;
       padding: 8px 14px 8px 28px;
-      border-left: 1.5px solid var(--border);
+      border-left: 2px solid var(--border);
       margin-left: 18px;
       cursor: pointer;
     }
@@ -110,6 +110,7 @@
       <div class="legend-item"><div class="legend-dot" style="background:#880620"></div>Fase 11 —  concluída (v11.5)</div>
       <div class="legend-item"><div class="legend-dot" style="background:#99dfe1"></div>Fase 12 — concluída (v12.1)</div>
       <div class="legend-item"><div class="legend-dot" style="background:#06884e"></div>Fase 13 — planejada</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div>Fase 14 — planejada</div>
     </div>
 
     <div id="phases"></div>
@@ -178,7 +179,7 @@
           {
             title: "1.6 — Testes (Mockito + MockWebServer)",
             desc: "TranscribeAudioUseCaseTest, TranscriptionControllerTest, SpeachesAdapterTest",
-            tags: ["JUnit 5", "Mockito", "MockWebServer", "WebMvcTest"],
+            tags: ["JUnit 5", "Mockito", "MockWebServer", "WebMVCTest"],
             done: true,
             version: "v1.6.0",
             detail: "TranscribeAudioUseCaseTest: Mockito puro (sem contexto Spring), testa caminho feliz, validações de bytes/tamanho/Content-Type. TranscriptionControllerTest: @WebMvcTest com @MockitoBean, testa 200/400/502/500. SpeachesAdapterTest: MockWebServer para simular Speaches, testa sucesso, erros HTTP e resposta vazia. Cobertura alvo: ≥60%.",
@@ -215,8 +216,8 @@
             tags: ["Gradle", "JaCoCo", "Build-Tool"],
             done: true,
             version: "v2.2.0",
-            detail: "Inclusão dos plugins 'jacoco' e 'org.sonarqube'. Configuração do grafo de execução do Gradle para que a task 'sonar' dependa obrigatoriamente de 'jacocoTestReport', e esta dependa de 'test'. Garante que a análise de código só ocorra após a geração dos relatórios de cobertura mais recentes.",
-            snippet: "plugins {\n    id 'jacoco'\n    id 'org.sonarqube' version '5.1.0.4860'\n}\n\ntasks.named('sonar') {\n    dependsOn tasks.named('jacocoTestReport')\n}\ntasks.named('jacocoTestReport') {\n    dependsOn tasks.named('test')\n}"
+            detail: "Inclusão dos plugins 'JaCoCo' e 'org.sonarqube'. Configuração do grafo de execução do Gradle para que a task 'sonar' dependa obrigatoriamente de 'jacocoTestReport', e esta dependa de 'test'. Garante que a análise de código só ocorra após a geração dos relatórios de cobertura mais recentes.",
+            snippet: "plugins {\n    id 'JaCoCo'\n    id 'org.sonarqube' version '5.1.0.4860'\n}\n\ntasks.named('sonar') {\n    dependsOn tasks.named('jacocoTestReport')\n}\ntasks.named('jacocoTestReport') {\n    dependsOn tasks.named('test')\n}"
           },
           {
             title: "2.3 — Configuração de Thresholds e Exclusões do JaCoCo",
@@ -371,7 +372,7 @@
           },
           {
             title: "5.3 —  Testes",
-            desc: "Ttestes com WireMock simulando falhas",
+            desc: "Testes com WireMock simulando falhas",
             tags: ["WireMock", "Resilience4j", "Testes"],
             done: true,
             detail: "Testes com WireMock simulam Speaches lento/falhando para validar comportamento dos mecanismos.",
@@ -570,37 +571,126 @@
       {
         id: 12, label: "Fase 12", title: "Documentação OpenAPI e Swagger",
         color: "#06884e", badgeBg: "#99dfe1", badgeColor: "#000000",
-        version: "v12.1.0", taskCount: 1, done: false,
+        version: "v12.1.0", taskCount: 1, done: true,
         tasks: [
           {
             title: "12.1 — Documentação OpenAPI e Swagger",
             desc: "Adicionar SpringDoc OpenAPI, configuração global e documentação desacoplada dos controllers.",
             tags: ["Swagger", "OpenAPI", "Documentation"],
-            done: false,
+            done: true,
             version: "12.1.0",
             detail: "Adicionar a dependência SpringDoc OpenAPI Starter WebMVC UI e configurar documentação automática da API. Criar uma classe de configuração em shared.config responsável pelos metadados globais da especificação OpenAPI, incluindo nome da aplicação, descrição, versão, contato e preparação para futura configuração de autenticação JWT via Bearer Token. Definir o padrão arquitetural onde cada controller implementa uma interface localizada em um pacote documentation no mesmo nível do controller, concentrando anotações @Operation, @ApiResponses, @Parameter e demais elementos do Swagger fora da implementação HTTP. Padronizar respostas de sucesso e erro dos endpoints, expor os endpoints /swagger-ui.html e /v3/api-docs e preparar agrupamentos futuros por domínio como transcription e notification. Essa abordagem reduz acoplamento com a ferramenta de documentação, melhora a organização do código e mantém os controllers focados exclusivamente na responsabilidade de adaptação HTTP.",
-            snippet: "implementation \"org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3\"\n\npublic interface TranscriptionControllerDocumentation {\n @Operation(summary = \"Transcrever áudio\")\n ResponseEntity<TranscriptionResponse> transcribe(MultipartFile file);\n}"
+            snippet: "implementation \"org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3\"\n\n public interface TranscriptionControllerDocumentation {\n @Operation(summary = \"Transcrever áudio\")\n ResponseEntity<TranscriptionResponse> transcribe(MultipartFile file);\n}"
           },
         ]
       },
       {
         id: 13, label: "Fase 13", title: "Docker Hub + release automático",
         color: "#0e7548", badgeBg: "#11653e", badgeColor: "#86efac",
-        version: "v13.1.0", taskCount: 1, done: false,
+        version: "13.9.0", taskCount: 1, done: false,
         tasks: [
           {
-            title: "13.1 — Docker Hub + release automático",
+            title: "13.1 — Setup Spring Security + JWT",
+            desc: "Adicionar dependências e configurar a infraestrutura base de autenticação.",
+            tags: ["Spring Security", "JWT", "Setup"],
+            done: false,
+            version: "13.1.0",
+            detail: "Adicionar Spring Security e biblioteca JWT ao projeto, configurar SecurityFilterChain, PasswordEncoder, AuthenticationManager, CORS, políticas stateless e propriedades de autenticação. Preparar a infraestrutura para emissão e validação de tokens mantendo as configurações centralizadas e desacopladas do domínio.",
+            snippet: "http.csrf(AbstractHttpConfigurer::disable)\n.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))\n.authorizeHttpRequests(auth -> auth.requestMatchers(\"/auth/**\").permitAll());"
+          },
+          {
+            title: "13.2 — Domínio Auth",
+            desc: "Criar entidades, value objects e regras de negócio do domínio de autenticação.",
+            tags: ["Domain", "Authentication", "DDD"],
+            done: false,
+            version: "13.2.0",
+            detail: "Criar o bounded context auth contendo as entidades User, Role e RefreshToken, além de Value Objects, Domain Services e Exceptions necessários. O domínio não deve possuir dependência de Spring Security, JWT ou JPA, preservando independência de frameworks.",
+            snippet: "public class User {\n UUID id;\n String email;\n Set<Role> roles;\n}"
+          },
+          {
+            title: "13.3 — Portas de Entrada e Saída",
+            desc: "Definir contratos de autenticação, autorização e persistência.",
+            tags: ["Ports", "Hexagonal", "Contracts"],
+            done: false,
+            version: "13.3.0",
+            detail: "Criar portas de entrada para autenticação e renovação de sessão e portas de saída para usuários, refresh tokens, geração de JWT e criptografia de senhas. Toda comunicação entre aplicação e infraestrutura deverá ocorrer exclusivamente através dessas abstrações.",
+            snippet: "public interface AuthenticateUserPort {\n AuthenticationOutput execute(AuthenticationInput input);\n}\n\npublic interface UserGateway {\n Optional<User> findByEmail(String email);\n}"
+          },
+          {
+            title: "13.4 — Casos de Uso de Autenticação",
+            desc: "Implementar login e refresh token seguindo SRP.",
+            tags: ["UseCase", "JWT", "SRP"],
+            done: false,
+            version: "13.4.0",
+            detail: "Implementar AuthenticateUserUseCase e RefreshTokenUseCase. Os casos de uso deverão validar credenciais, gerar Access Token, gerar Refresh Token, aplicar Refresh Token Rotation, persistir o hash do refresh token e retornar os tokens ao cliente mantendo toda a lógica concentrada na camada de aplicação.",
+            snippet: "// Fluxo:\n// 1. validar usuário\n// 2. validar senha\n// 3. gerar access token\n// 4. gerar refresh token\n// 5. persistir hash\n// 6. retornar resposta"
+          },
+          {
+            title: "13.5 — Persistência do Domínio Auth",
+            desc: "Implementar adapters JPA e migrations do domínio de autenticação.",
+            tags: ["JPA", "PostgreSQL", "Flyway"],
+            done: false,
+            version: "13.5.0",
+            detail: "Criar adapters de persistência utilizando Spring Data JPA e Flyway para as tabelas users, roles, user_roles e refresh_tokens. Persistir apenas o hash SHA-256 do Refresh Token, aumentando a segurança em caso de comprometimento da base de dados.",
+            snippet: "CREATE TABLE refresh_tokens (\n id UUID PRIMARY KEY,\n token_hash VARCHAR(64),\n expires_at TIMESTAMP\n);"
+          },
+          {
+            title: "13.6 — Adapters HTTP e Segurança",
+            desc: "Implementar endpoints, filtro JWT e integração com Spring Security.",
+            tags: ["HTTP", "JWT", "Security"],
+            done: false,
+            version: "13.6.0",
+            detail: "Criar AuthController, interfaces de documentação, JwtAuthenticationFilter e demais adapters de segurança. Disponibilizar os endpoints POST /auth/login e POST /auth/refresh e aplicar autorização nas portas de entrada utilizando @PreAuthorize, mantendo os controllers apenas como adapters HTTP.",
+            snippet: "@PreAuthorize(\"hasAnyRole('USER','ADMIN')\")\npublic interface TranscribeAudioPort {\n TranscriptionOutput execute(TranscriptionInput input);\n}"
+          },
+          {
+            title: "13.7 — Observabilidade da Autenticação",
+            desc: "Adicionar métricas e monitoramento do fluxo de autenticação.",
+            tags: ["Micrometer", "Prometheus", "Metrics"],
+            done: false,
+            version: "13.7.0",
+            detail: "Instrumentar o domínio auth utilizando Micrometer para registrar métricas de login, autenticações inválidas, renovações de tokens, falhas de validação, acessos por role e tempo de resposta dos endpoints de autenticação. Preparar dashboards futuros no Prometheus e Grafana.",
+            snippet: "Counter.builder(\"auth.login.success\")\n.register(meterRegistry)\n.increment();"
+          },
+          {
+            title: "13.8 — Atualização da Documentação OpenAPI",
+            desc: "Documentar autenticação JWT e proteger endpoints no Swagger.",
+            tags: ["Swagger", "OpenAPI", "Documentation"],
+            done: false,
+            version: "13.8.0",
+            detail: "Atualizar a documentação OpenAPI adicionando Bearer Authentication, documentação dos endpoints /auth/login e /auth/refresh, exemplos de requisição e resposta, códigos HTTP, roles exigidas e cadeado nos endpoints protegidos. Criar interfaces documentation do domínio auth seguindo o padrão arquitetural do projeto.",
+            snippet: "@SecurityScheme(\n name = \"Bearer Authentication\",\n type = SecuritySchemeType.HTTP,\n scheme = \"bearer\"\n)"
+          },
+          {
+            title: "13.9 — Testes de Autenticação e Autorização",
+            desc: "Validar autenticação, autorização e renovação de tokens.",
+            tags: ["JUnit", "Integration Test", "Security"],
+            done: false,
+            version: "13.9.0",
+            detail: "Criar testes unitários e de integração cobrindo autenticação, login inválido, geração de JWT, Refresh Token Rotation, expiração de tokens, assinatura inválida, autorização baseada em roles, acesso aos endpoints protegidos e validação completa do fluxo de autenticação.",
+            snippet: "@Test\nvoid shouldAuthenticateUserSuccessfully() {\n assertNotNull(authenticationService.authenticate(request));\n}"
+          }
+        ]
+      },
+      {
+        id: 14, label: "Fase 14", title: "Docker Hub + release automático",
+        color: "#185FA5", badgeBg: "#0a1929", badgeColor: "#60a5fa",
+        version: "14.1.0", taskCount: 1, done: false,
+        tasks: [
+          {
+            title: "14.1 — Docker Hub + release automático",
             desc: "docker.yml: build multi-arch, push Docker Hub, release.sh atualizado para o projeto",
             tags: ["Docker Hub", "Multi-arch", "Release"],
             done: false,
             version: null,
             detail: "docker.yml: trigger em tag v*. Build multi-arch (amd64/arm64) avec buildx. Push pour echichiroshi/speech-ai-hexagonal:$VERSION .",
-            snippet: "docker.yml (trigger: push tags v*):\n  docker buildx build --platform linux/amd64,linux/arm64 n    -t echichiroshi/speech-ai-hexagonal:$VERSION ." }
+            snippet: "docker.yml (trigger: push tags v*):\n  docker buildx build --platform linux/amd64,linux/arm64 -t echichiroshi/speech-ai-hexagonal:$VERSION ."
+          }
         ]
       }
     ];
 
-    let openPhases = new Set([12])
+    let openPhases = new Set([13])
     let activeTask = null
 
     function renderPhases() {
@@ -623,8 +713,12 @@
           <span class="chevron ${isOpen ? 'open' : ''}">▶</span>
         `;
         header.onclick = () => {
-          if (openPhases.has(phase.id)) openPhases.delete(phase.id);
-          else openPhases.add(phase.id);
+          if (openPhases.has(phase.id)) {
+            openPhases.delete(phase.id);
+          } else {
+            openPhases.clear();
+            openPhases.add(phase.id);
+          }
           renderPhases();
         };
 
@@ -639,13 +733,17 @@
           if (isActive) item.style.background = '#0a1929';
 
           const vTag = task.version ? `<span style="font-size:10px;color:#22c55e;background:#0c2a1a;border:1px solid #14532d;padding:0 5px;border-radius:99px;margin-left:4px">${task.version} ✓</span>` : '';
+          const bgColor = phase.color + (task.done ? '' : '55');
+          const titleStyle = task.done ? 'text-decoration:line-through;color:#6b7280' : '';
+          const tagSpans = task.tags ? task.tags.map(t => `<span class="tag">${t}</span>`).join('') : '';
+          const tagsDiv = task.tags ? `<div class="task-tags">${tagSpans}</div>` : '';
 
           item.innerHTML = `
-            <div class="task-dot" style="background:${phase.color}${task.done ? '' : '55'}"></div>
+            <div class="task-dot" style="background:${bgColor}"></div>
             <div class="task-body">
-              <div class="task-title" style="${task.done ? 'text-decoration:line-through;color:#6b7280' : ''}">${task.title}${vTag}</div>
+              <div class="task-title" style="${titleStyle}">${task.title}${vTag}</div>
               <div class="task-desc">${task.desc}</div>
-              ${task.tags ? `<div class="task-tags">${task.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>` : ''}
+              ${tagsDiv}
             </div>
           `;
           item.onclick = () => {
@@ -668,13 +766,18 @@
       const container = document.getElementById('detail-container');
       if (!activeTask) { container.innerHTML = ''; return; }
       const { task } = activeTask;
+      
+      const depSpans = task.deps ? task.deps.map(d => `<span class="dep-tag">${d}</span>`).join('') : '';
+      const depsDiv = task.deps ? `<div style="font-size:12px;color:#9ca3af;margin-bottom:6px">Dependências:</div><div class="dep-list">${depSpans}</div>` : '';
+      const snippetDiv = task.snippet ? `<div class="code-block"><pre style="white-space:pre-wrap">${task.snippet}</pre></div>` : '';
+      
       container.innerHTML = `
         <div class="detail-panel">
           <span class="close-btn" id="close-detail">✕</span>
           <h3>${task.title}</h3>
           <p>${task.detail}</p>
-          ${task.deps ? `<div style="font-size:12px;color:#9ca3af;margin-bottom:6px">Dependências:</div><div class="dep-list">${task.deps.map(d=>`<span class="dep-tag">${d}</span>`).join('')}</div>` : ''}
-          ${task.snippet ? `<div class="code-block"><pre style="white-space:pre-wrap">${task.snippet}</pre></div>` : ''}
+          ${depsDiv}
+          ${snippetDiv}
         </div>
       `;
       document.getElementById('close-detail').onclick = () => { activeTask = null; renderPhases(); renderDetail(); };
@@ -683,5 +786,6 @@
     renderPhases();
     renderDetail();
   </script>
+</div>
 </body>
 </html>
