@@ -1,6 +1,6 @@
 package com.erichiroshi.speechaihexagonal.transcription.infrastructure.http;
 
-import com.erichiroshi.speechaihexagonal.shared.security.SecurityFilterChain;
+import com.erichiroshi.speechaihexagonal.shared.security.HttpSecurityConfig;
 import com.erichiroshi.speechaihexagonal.transcription.application.output.TranscriptionOutput;
 import com.erichiroshi.speechaihexagonal.transcription.application.port.in.TranscribeAudioPort;
 import com.erichiroshi.speechaihexagonal.transcription.domain.exception.AudioValidationException;
@@ -32,7 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = TranscriptionController.class,
         includeFilters = @ComponentScan.Filter(
                 type = FilterType.ASSIGNABLE_TYPE,
-                classes = {SecurityFilterChain.class}
+                classes = {HttpSecurityConfig.class}
         ))
 @Import(GlobalExceptionHandler.class)
 @DisplayName("TranscriptionController")

@@ -2,7 +2,7 @@ package com.erichiroshi.speechaihexagonal.analysis.infrastructure.http;
 
 import com.erichiroshi.speechaihexagonal.analysis.application.output.SummaryOutput;
 import com.erichiroshi.speechaihexagonal.analysis.application.port.in.SummarizeTranscriptionPort;
-import com.erichiroshi.speechaihexagonal.shared.security.SecurityFilterChain;
+import com.erichiroshi.speechaihexagonal.shared.security.HttpSecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = AnalysisController.class,
         includeFilters = @ComponentScan.Filter(
                 type = FilterType.ASSIGNABLE_TYPE,
-                classes = {SecurityFilterChain.class}
+                classes = {HttpSecurityConfig.class}
         ))
 @DisplayName("AnalysisController")
 class AnalysisControllerTest {

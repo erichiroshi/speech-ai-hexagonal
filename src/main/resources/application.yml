@@ -59,7 +59,7 @@ spring:
           initial-interval: 1s
           multiplier: 2
           max-interval: 10s
-          max-attempts: 3
+          max-retries: 3
         acknowledge-mode: auto
 
   # ── Security JWT ──────────────────────────────────────────────────────────────────
@@ -236,3 +236,4 @@ springdoc:
   packages-to-scan:
     - com.erichiroshi.speechaihexagonal.transcription.infrastructure.http
     - com.erichiroshi.speechaihexagonal.analysis.infrastructure.http
+    - com.erichiroshi.speechaihexagonal.auth.infrastructure.http
