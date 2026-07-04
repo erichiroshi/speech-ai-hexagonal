@@ -1,7 +1,5 @@
 package com.erichiroshi.speechaihexagonal.auth.domain.valueobject;
 
-import org.jspecify.annotations.NonNull;
-
 import java.util.UUID;
 
 /**
@@ -29,10 +27,5 @@ public record UserId(UUID value) {
      */
     public static UserId of(UUID value) {
         return new UserId(value);
-    }
-
-    @Override
-    public @NonNull String toString() {
-        return value.toString();
     }
 }

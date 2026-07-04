@@ -175,6 +175,14 @@ public class HexagonalArchitectureTest {
                     .because("Portas representam contratos e não devem ser registradas como componentes Spring");
 
     @ArchTest
+    public static final ArchRule portas_nao_devem_depender_de_spring =
+            noClasses()
+                    .that().resideInAPackage("..port..")
+                    .should()
+                    .dependOnClassesThat()
+                    .resideInAnyPackage("org.springframework..");
+
+    @ArchTest
     public static final ArchRule use_cases_devem_ser_classes =
             classes()
                     .that()

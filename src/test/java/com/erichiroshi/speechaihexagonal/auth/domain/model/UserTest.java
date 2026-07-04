@@ -40,7 +40,11 @@ class UserTest {
     @Test
     @DisplayName("deve lançar exceção para e-mail vazio")
     void deveLancarParaEmailVazio() {
-        assertThatThrownBy(() -> User.create("", PasswordHash.of("{bcrypt}$2a$10$abc"), Set.of(Role.USER)))
+        PasswordHash passwordHash = PasswordHash.of("{bcrypt}$2a$10$abc");
+        Set<Role> roles = Set.of(Role.USER);
+        assertThatThrownBy(() -> {
+            User.create("", passwordHash, roles);
+        })
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("E-mail");
     }
@@ -48,10 +52,27 @@ class UserTest {
     @Test
     @DisplayName("deve lançar exceção quando roles está vazio")
     void deveLancarParaRolesVazio() {
-        assertThatThrownBy(() -> User.create("a@b.com", PasswordHash.of("{bcrypt}$2a$10$abc"), Set.of()))
+        PasswordHash passwordHash = PasswordHash.of("{bcrypt}$2a$10$abc");
+        Set<Role> roles = Set.of();
+        assertThatThrownBy(() -> {
+            User.create("a@b.com", passwordHash, roles);
+        })
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("role");
     }
+
+    @Test
+    @DisplayName("deve lançar exceção para password hash nulo")
+    void deveLancarParaPasswordHashNulo() {
+        Set<Role> roles = Set.of(Role.USER);
+
+        assertThatThrownBy(() -> {
+            User.create("eric@example.com", null, roles);
+        })
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Hash de senha não pode ser nulo");
+    }
+
 
     @Test
     @DisplayName("hasRole deve retornar verdadeiro para role presente")
@@ -59,4 +80,14 @@ class UserTest {
         assertThat(validUser().hasRole(Role.USER)).isTrue();
         assertThat(validUser().hasRole(Role.ADMIN)).isFalse();
     }
+
+    @Test
+    @DisplayName("deve retornar o password hash correto")
+    void deveRetornarPasswordHashCorreto() {
+        PasswordHash expectedHash = PasswordHash.of("{bcrypt}$2a$10$abcdefghij");
+        User user = User.create("eric@example.com", expectedHash, Set.of(Role.USER));
+
+        assertThat(user.getPasswordHash()).isEqualTo(expectedHash);
+    }
+
 }
